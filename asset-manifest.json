@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/reactjs/static/css/main.9cad05fb.css",
-    "main.js": "/reactjs/static/js/main.128b9942.js",
+    "main.js": "/reactjs/static/js/main.b2356be2.js",
     "index.html": "/reactjs/index.html",
     "main.9cad05fb.css.map": "/reactjs/static/css/main.9cad05fb.css.map",
-    "main.128b9942.js.map": "/reactjs/static/js/main.128b9942.js.map"
+    "main.b2356be2.js.map": "/reactjs/static/js/main.b2356be2.js.map"
   },
   "entrypoints": [
     "static/css/main.9cad05fb.css",
-    "static/js/main.128b9942.js"
+    "static/js/main.b2356be2.js"
   ]
 }
