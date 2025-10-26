@@ -1,6 +1,18 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import logoImage from "./logo.png";
+
+// Import all images
+import logoImage from "./assets/logo.png";
+import s1 from "./assets/s1.jpg";
+import s5 from "./assets/s5.jpg";
+import s6 from "./assets/s6.jpg";
+import s8 from "./assets/s8.jpg";
+import s11 from "./assets/s11.jpg";
+import s16 from "./assets/s16.jpg";
+import s17 from "./assets/s17.jpg";
+import s18 from "./assets/s18.jpg";
+import s19 from "./assets/s19.jpg";
+import s30 from "./assets/s30.jpg";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -22,38 +34,67 @@ function App() {
     <div className="min-h-screen font-sans text-gray-900 scroll-smooth bg-gray-50">
 
       {/* Navbar */}
-      <nav className="fixed w-full top-0 z-50" style={{ backgroundColor: "#FF3B3B" }}>
+      <nav className="fixed w-full top-0 z-50" style={{ backgroundColor: "#E81626" }}>
         <div className="container mx-auto flex justify-between items-center py-4 px-6">
-          <img src={logoImage} alt="Appicoders Logo" className="h-10 w-auto cursor-pointer" onClick={() => scrollTo("home")} />
+          {/* Logo */}
+          <img
+            src={logoImage}
+            alt="Appicoders Logo"
+            className="h-10 w-auto cursor-pointer"
+            onClick={() => scrollTo("home")}
+          />
+
+          {/* Desktop Menu */}
           <div className="hidden md:flex space-x-8 text-white font-medium">
             {["home","about","services","whyus","industries","contact"].map((section) => (
-              <span key={section} onClick={() => scrollTo(section)} className="hover:text-yellow-300 cursor-pointer capitalize">
+              <span
+                key={section}
+                onClick={() => scrollTo(section)}
+                className="hover:text-yellow-300 cursor-pointer capitalize"
+              >
                 {section.replace(/([A-Z])/g, ' $1')}
               </span>
             ))}
           </div>
+
+          {/* Desktop Get Started Button */}
           <div className="hidden md:block">
-            <button className="bg-gradient-to-r from-red-500 to-red-400 text-white px-5 py-2 rounded-lg shadow-lg hover:scale-105 transition" onClick={() => scrollTo("contact")}>
+            <button
+              className="bg-white text-red-600 px-5 py-2 rounded-lg shadow-lg hover:scale-105 transition"
+              onClick={() => scrollTo("contact")}
+            >
               Get Started
             </button>
           </div>
-          {/* Mobile menu button */}
+
+          {/* Mobile Menu Button */}
           <div className="md:hidden">
-            <button onClick={() => setMenuOpen(!menuOpen)} className="text-white focus:outline-none">
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="text-white focus:outline-none text-2xl"
+            >
               {menuOpen ? "✕" : "☰"}
             </button>
           </div>
         </div>
-        {/* Mobile menu */}
+
+        {/* Mobile Menu */}
         {menuOpen && (
-          <div className="md:hidden shadow-md" style={{ backgroundColor: "#FF3B3B" }}>
+          <div className="md:hidden bg-[#E81626] shadow-md">
             <div className="flex flex-col text-center space-y-4 py-4">
               {["home","about","services","whyus","industries","contact"].map((section) => (
-                <span key={section} onClick={() => scrollTo(section)} className="hover:text-yellow-300 cursor-pointer text-white font-medium capitalize">
+                <span
+                  key={section}
+                  onClick={() => scrollTo(section)}
+                  className="hover:text-yellow-300 cursor-pointer text-white font-medium capitalize"
+                >
                   {section.replace(/([A-Z])/g, ' $1')}
                 </span>
               ))}
-              <button className="bg-gradient-to-r from-red-500 to-red-400 text-white px-5 py-2 rounded-lg shadow-lg hover:scale-105 transition" onClick={() => scrollTo("contact")}>
+              <button
+                className="bg-white text-red-600 px-5 py-2 rounded-lg shadow-lg hover:scale-105 transition"
+                onClick={() => scrollTo("contact")}
+              >
                 Get Started
               </button>
             </div>
@@ -76,8 +117,9 @@ function App() {
         viewport={{ once: true }}
         variants={sectionVariants}
       >
+        {/* Background Image */}
         <img
-          src="s5.jpg"
+          src={s5}
           alt="Background"
           style={{
             position: "absolute",
@@ -91,20 +133,22 @@ function App() {
           }}
         />
 
+        {/* Overlay Image */}
         <img
-          src="mobile.png"
+          src={s17}
           alt="Overlay"
           style={{
             position: "absolute",
             top: "10%",
             left: "20%",
             transform: "translateX(-50%)",
-            width: "25%",
-            height: "85%",
+            width: "30%",
+            height: "90%",
             zIndex: 10,
           }}
         />
 
+        {/* Text Container */}
         <motion.div
           style={{
             position: "relative",
@@ -138,8 +182,8 @@ function App() {
 
           <motion.button
             style={{
-              background: "linear-gradient(90deg, #FF3B3B 0%, #FF6B6B 100%)",
-              color: "#FFFFFF",
+              backgroundColor: "#FFFFFF",
+              color: "#FF3B3B",
               fontWeight: "600",
               padding: "12px 32px",
               borderRadius: "8px",
@@ -181,13 +225,14 @@ function App() {
         id="services"
         className="relative py-24 px-6 bg-white"
         style={{
-          backgroundImage: 'url(s30.jpg)',
+          backgroundImage: `url(${s30})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       >
+        {/* Overlay image */}
         <img
-          src="Mask group.png"
+          src={s1}
           alt="Overlay"
           style={{
             position: "absolute",
@@ -200,21 +245,19 @@ function App() {
             zIndex: 0,
           }}
         />
-
+        {/* Heading & Subtext */}
         <div style={{ position: "relative", zIndex: 10, marginBottom: "40px" }}>
-          <h2 style={{ fontSize: "32px", fontWeight: "700", color: "#ffffff", textAlign: "left" }}>
-            OUR SERVICES
-          </h2>
+          <h2 style={{ fontSize: "32px", fontWeight: "700", color: "#ffffff", textAlign: "left" }}>OUR SERVICES</h2>
           <p style={{ fontSize: "16px", color: "#ffffff", textAlign: "left", marginTop: "8px" }}>
             Get to know about what we're good at.
           </p>
         </div>
-
+        {/* Two Columns */}
         <div className="max-w-6xl mx-auto flex gap-16" style={{ position: "relative", zIndex: 10 }}>
           {/* Column 1 */}
           <div className="flex flex-col gap-8" style={{ width: '20%' }}>
             <div className="flex items-start gap-4">
-              <img src="s16.jpg" alt="Web" style={{ width: '50px', height: '50px' }} />
+              <img src={s16} alt="Web" style={{ width: '50px', height: '50px' }} />
               <div>
                 <h4 style={{ fontSize: '16px', fontWeight: '600', color: '#ffffffff', marginBottom: '4px' }}>
                   Custom Mobile Applications
@@ -225,7 +268,7 @@ function App() {
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <img src="s18.jpg" alt="Mobile" style={{ width: '50px', height: '50px' }} />
+              <img src={s18} alt="Mobile" style={{ width: '50px', height: '50px' }} />
               <div>
                 <h4 style={{ fontSize: '16px', fontWeight: '600', color: '#ffffffff', marginBottom: '4px' }}>
                   Custom Web Development
@@ -236,7 +279,7 @@ function App() {
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <img src="s19.jpg" alt="UI/UX" style={{ width: '50px', height: '50px' }} />
+              <img src={s19} alt="UI/UX" style={{ width: '50px', height: '50px' }} />
               <div>
                 <h4 style={{ fontSize: '16px', fontWeight: '600', color: '#ffffffff', marginBottom: '4px' }}>
                   Augmented Reality
@@ -251,10 +294,10 @@ function App() {
           {/* Column 2 */}
           <div className="flex flex-col gap-8" style={{ width: '45%', marginRight: '30%' }}>
             <div className="flex items-start gap-4">
-              <img src="s11.jpg" alt="Artificial Intelligence" style={{ width: '50px', height: '50px' }} />
+              <img src={s11} alt="Artificial Intelligence" style={{ width: '50px', height: '50px' }} />
               <div>
                 <h4 style={{ fontSize: '16px', fontWeight: '600', color: '#ffffffff', marginBottom: '4px' }}>
-                  Artificial Intelligence     
+                  Artificial Intelligence
                 </h4>
                 <p style={{ fontSize: '14px', color: '#ffffffff' }}>
                   Innovative AI & ML Solutions
@@ -262,7 +305,7 @@ function App() {
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <img src="s11.jpg" alt="Blockchain Development" style={{ width: '50px', height: '50px' }} />
+              <img src={s11} alt="Blockchain Development" style={{ width: '50px', height: '50px' }} />
               <div>
                 <h4 style={{ fontSize: '16px', fontWeight: '600', color: '#ffffffff', marginBottom: '4px' }}>
                   E-Commerce
@@ -273,7 +316,7 @@ function App() {
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <img src="s6.jpg" alt="AI" style={{ width: '50px', height: '50px' }} />
+              <img src={s6} alt="AI" style={{ width: '50px', height: '50px' }} />
               <div>
                 <h4 style={{ fontSize: '16px', fontWeight: '600', color: '#ffffffff', marginBottom: '4px' }}>
                   MVP development
@@ -300,14 +343,13 @@ function App() {
         <p className="text-gray-700 mb-12 max-w-3xl mx-auto">
           Because we don’t just build software — we build long-term partnerships that help you scale.
         </p>
-
         <div className="flex justify-center items-center gap-10">
           {[
-            { title: "Focused Business Approach", desc: "We research plan, an execute - and these qualities make Appicoders stand out from the crowd. We put the needs of our clients ahead of us.", img: "s19.jpg" },
-            { title: "Professional Team", desc: "Our mobile development company has extremely professional & expert mobileapp developers who specialize in 2D, 3D & isometric apps for android, iOS & webapp platforms", img: "s8.jpg" },
-            { title: "Flexible Payment Terms", desc: "get your apps developed with most affordable price and with our flexiablepayment terms, you pay as your project progresses", img: "s19.jpg" },
+            { title: "Focused Business Approach", desc: "We research plan, an execute - and these qualities make Appicoders stand out from the crowd. We put the needs of our clients ahead of us.", img: s19 },
+            { title: "Professional Team", desc: "Our mobile development company has extremely professional & expert mobileapp developers who specialize in 2D, 3D & isometric apps for android, iOS & webapp platforms", img: s8 },
+            { title: "Flexible Payment Terms", desc: "get your apps developed with most affordable price and with our flexiablepayment terms, you pay as your project progresses", img: s19 },
           ].map((item, i) => {
-            const isCenter = i === 1; // center circle focus
+            const isCenter = i === 1; 
             return (
               <div key={i} className="flex flex-col items-center">
                 <div
@@ -361,12 +403,12 @@ function App() {
         <h3 className="text-4xl font-bold mb-10 text-red-500 drop-shadow-lg">Industries We Serve</h3>
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
           {[
-            { name: "Healthcare", img: "s19.jpg" },
-            { name: "Fintech", img: "s19.jpg" },
-            { name: "Education", img: "s19.jpg" },
-            { name: "Travel & Tourism", img: "s19.jpg" },
-            { name: "E-Commerce", img: "s19.jpg" },
-            { name: "Real Estate", img: "s19.jpg" },
+            { name: "Healthcare", img: s19 },
+            { name: "Fintech", img: s19 },
+            { name: "Education", img: s19 },
+            { name: "Travel & Tourism", img: s19 },
+            { name: "E-Commerce", img: s19 },
+            { name: "Real Estate", img: s19 },
           ].map((industry, i) => (
             <motion.div
               key={i}
@@ -392,23 +434,21 @@ function App() {
       {/* Contact Section */}
       <motion.section id="contact" className="py-24 px-6" initial="hidden" whileInView="visible" viewport={{once:true}} variants={sectionVariants}>
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
-          {/* Form */}
           <div className="flex-1 bg-white rounded-xl shadow-lg p-8">
             <h3 className="text-3xl font-bold mb-6 text-red-500 drop-shadow-lg text-center md:text-left">Let’s Work Together</h3>
-            <form className="flex flex-col gap-6" onSubmit={(e) => { e.preventDefault(); alert("Thank you! Your message has been sent."); e.target.reset(); }}>
-              <input type="text" placeholder="Your Name" required className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500"/>
-              <input type="email" placeholder="Your Email" required className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500"/>
-              <input type="text" placeholder="Subject" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500"/>
-              <textarea placeholder="Message" required className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500"/>
-              <button type="submit" className="bg-gradient-to-r from-red-500 to-red-400 text-white px-6 py-3 rounded-lg shadow-lg hover:scale-105 transition">Send Message</button>
+            <form className="flex flex-col gap-4">
+              <input type="text" placeholder="Name" className="border border-gray-300 p-3 rounded-lg" />
+              <input type="email" placeholder="Email" className="border border-gray-300 p-3 rounded-lg" />
+              <textarea placeholder="Message" className="border border-gray-300 p-3 rounded-lg" rows="5" />
+              <button className="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition font-semibold">Send Message</button>
             </form>
           </div>
-          {/* Image */}
           <div className="flex-1">
-            <img src="s5.jpg" alt="Contact" className="rounded-xl shadow-lg"/>
+            <img src={s17} alt="Contact Illustration" className="rounded-xl shadow-lg w-full" />
           </div>
         </div>
       </motion.section>
+
     </div>
   );
 }
